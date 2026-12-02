@@ -58,16 +58,8 @@ _**Сохранение и загрузка JSON**_
   
 ```python
 from datetime import date
-from src.lab08.models import (
-    make_student,
-    validate_student,
-    student_age,
-    format_student,
-    student_to_dict,
-    student_from_dict,
-    update_student,
-)
-from src.lab08.serialize import students_to_json, students_from_json
+from src.lab08.models import *
+from src.lab08.serialize import *
 
 s1 = make_student("Иванов Иван Иванович", "2007-05-14", "БИВТ-26-6-1", 4.3)
 validate_student(s1)
