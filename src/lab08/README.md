@@ -22,23 +22,23 @@
 
 ---
 
-### Политика обработки битых записей
-
-**Задание A — Модель Student**
-*Файл*: [models.py](src/lab08/models.py)
-*Ввод*: аргументы функций / словари записей
-*Вывод*: валидные словари `dict`, отформатированные строки `str`, возраст `int` либо исключения `ValueError` / `KeyError`
-
-_**Валидация и работа с записью**_
-![Корректные записи туда-обратно](/images/lab08/roundtrip_ok.png)
-![Запись с неверной датой](/images/lab08/bad_date.png)
-![Запись с gpa = 7](/images/lab08/bad_gpa.png)
-`make_student("Иванов Иван Иванович", "2007-05-14", "БИВТ-26-6-1", 4.3)`
-`student_age(student, today=date(2026, 9, 19))`
-`format_student(student)`
-
----
-
+### Политика обработки битых записей  
+  
+**Задание A — Модель Student**  
+*Файл*: [models.py](src/lab08/models.py)  
+*Ввод*: аргументы функций / словари записей  
+*Вывод*: валидные словари `dict`, отформатированные строки `str`, возраст `int` либо исключения `ValueError` / `KeyError`  
+  
+_**Валидация и работа с записью**_  
+![Корректные записи туда-обратно](/images/lab08/roundtrip_ok.png)  
+![Запись с неверной датой](/images/lab08/bad_date.png)  
+![Запись с gpa = 7](/images/lab08/bad_gpa.png)  
+`make_student("Иванов Иван Иванович", "2007-05-14", "БИВТ-26-6-1", 4.3)`  
+`student_age(student, today=date(2026, 9, 19))`  
+`format_student(student)`  
+  
+---  
+  
 **Задание B — Сериализация и десериализация JSON**  
 *Файл*: [serialize.py](src/lab08/serialize.py)  
 *Ввод*: `data/lab08/students_input.json` / `data/lab08/students_bad.json`  
