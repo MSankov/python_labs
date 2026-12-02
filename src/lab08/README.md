@@ -40,7 +40,7 @@ _**Валидация и работа с записью**_
 ---  
   
 **Задание B — Сериализация и десериализация JSON**  
-*Файл*: [serialize.py](src/lab08/serialize.py)  
+*Файл*: [serialize.py](serialize.py)  
 *Ввод*: `data/lab08/students_input.json` / `data/lab08/students_bad.json`  
 *Вывод*: `data/lab08/students_output.json`  
   
