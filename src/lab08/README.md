@@ -12,7 +12,7 @@
   * `group` (`str`) — учебная группа (например, `БИВТ-26-6-1`), непустая строка после `.strip()`.  
   * `gpa` (`float`) — средний балл в диапазоне `0 <= gpa <= 5`; допускается `int` (кроме `bool`, так как `isinstance(True, int)` в Python истинно) с приведением к `float`.  
   
-* **Функции модуля [models.py](src/lab08/models.py)**:  
+* **Функции модуля [models.py](models.py)**:  
   * `make_student(fio, birthdate, group, gpa) -> dict` — собирает словарь по `STUDENT_FIELDS` и валидирует каждое поле (при ошибках выбрасывает `ValueError` с понятным описанием).  
   * `validate_student(rec: dict) -> None` — проверяет готовый словарь: точное совпадение ключей (`set(rec) == set(STUDENT_FIELDS)`), типы и корректность значений всех полей; при нарушении выбрасывает `ValueError`.  
   * `student_age(rec: dict, today=None) -> int` — вычисляет количество полных лет на дату `today` (по умолчанию `date.today()`) с учётом того, наступил ли день рождения в текущем году (`(today.month, today.day) < (b.month, b.day)` уменьшает разницу лет на `1`).  
@@ -25,7 +25,7 @@
 ### Политика обработки битых записей  
   
 **Задание A — Модель Student**  
-*Файл*: [models.py](src/lab08/models.py)  
+*Файл*: [models.py](models.py)  
 *Ввод*: аргументы функций / словари записей  
 *Вывод*: валидные словари `dict`, отформатированные строки `str`, возраст `int` либо исключения `ValueError` / `KeyError`  
   
