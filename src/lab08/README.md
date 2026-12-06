@@ -30,7 +30,7 @@
 *Вывод*: валидные словари `dict`, отформатированные строки `str`, возраст `int` либо исключения `ValueError` / `KeyError`  
   
 _**Валидация и работа с записью**_  
-![Корректные записи](/images/lab08/correct_make_student.png.png)  
+![Корректные записи](/images/lab08/correct_make_student.png)  
 ![Запись с неверной датой и не верным gpa](/images/lab08/uncorrect_gpa_and_time.png)    
 `make_student("Иванов Иван Иванович", "2007-05-14", "БИВТ-26-6-1", 4.3)`  
 `student_age(student, today=date(2026, 9, 19))`  
@@ -46,11 +46,14 @@ _**Валидация и работа с записью**_
   
 _**Сохранение и загрузка JSON**_  
 ![Сериализация в JSON](/images/lab08/record2json.png)  
-![Десериализация из JSON](/images/lab08/student_fron_json_goodinput.png)  
-![Плохой JSON](/images/lab08/bad_input.png)
+`students = [{"fio": "Иванов Иван", "birthdate": "2007-05-14", "group": "БИВТ-26-6-1", "gpa": 4.3},{"fio": "Петров Петр", "birthdate": "2006-11-20", "group": "БИВТ-26-6-2", "gpa": 4.8}]`  
 `students_to_json(students, "data/lab08/students_output.json")`  
-`students_from_json("data/lab08/students_input.json")`  
-`students_from_json("data/lab08/students_bad.json")`  
+  
+![Десериализация из JSON](/images/lab08/student_fron_json_goodinput.png)  
+`print(students_from_json('data/lab08/students_input.json'))`  
+   
+![Плохой JSON](/images/lab08/bad_input.png)  
+`students_from_json('data/lab08/students_bad.json')`  
   
 ---  
   
