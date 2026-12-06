@@ -8,21 +8,23 @@ STUDENT_FIELDS = ("fio", "birthdate", "group", "gpa")
 def make_student(fio, birthdate, group, gpa):
     # TODO: добавить нормальную валидацию формата даты и диапазона gpa
     try:
-        datetime.strptime(birthdate, "%Y/%m/%d")
+        dt = date.fromisoformat(birthdate)
+        #datetime.strptime(birthdate, "%Y/%m/%d")
 
     except ValueError as e:
         # (по-хорошему, тут должен быть raise ValueError(...))
-        raise ValueError("warning: birthdate format might be invalid") from e
+        raise ValueError("birthdate format might be invalid") from e
     
         #raise ValueError("warning: birthdate format might be invalid")
         #print("warning: birthdate format might be invalid")
 
-    dt = datetime.strptime(birthdate, "%Y/%m/%d")
-    if dt > datetime.now():
+    #dt = datetime.strptime(birthdate, "%Y/%m/%d")
+    dt = date.fromisoformat(birthdate)
+    if dt > date.today():
         raise ValueError("birthdate cannot be in the future")
     
-    if not (0 <= gpa <= 10):
-        raise ValueError("gpa must be between 0 and 10")
+    if not (0 <= gpa <= 5):
+        raise ValueError("gpa must be between 0 and 5")
 
     return {"fio": fio, "birthdate": birthdate, "group": group, "gpa": gpa}
 
@@ -85,3 +87,41 @@ def format_student(rec):
     # TODO: f"{}, {}, {}"
     #return rec["fio"], rec["group"], rec["gpa"]
     return f"{rec['fio']}, {rec['birthdate']}, {rec['group']}, {rec['gpa']}"
+
+'''
+
+###Корректные записи
+
+#Создаем запись
+s1 = make_student("Иванов Иван Иванович", "2007-05-14", "БИВТ-26-6-1", 4.3)
+print("Исходная запись:", s1)
+
+#Считаем возраст (на 19 сентября 2026 года ему еще нет 19)
+age = student_age(s1, today=date(2026,9,19))
+print("Возраст:", age)
+
+#Форматируем
+print("Красивый вывод:", format_student(s1))
+
+#Сериализуем и десериализуем обратно
+d = student_to_dict(s1)
+restored = student_from_dict(d)
+print("Восстановленная запись:", restored)
+print("Совпадает с исходной?", s1 == restored)
+
+
+###Запись с неверной датой
+
+try:
+    make_student("Петров Петр", "2003-02-30", "БИВТ-26-6-2", 4.5)
+except ValueError as e:
+    print(f"{e}")
+
+###Запись GPA > 5
+
+try:
+    make_student("Сидоров Сидор", "2006-11-20", "БИВТ-26-6-3", 7.0)
+except ValueError as e:
+    print(f"{e}")
+
+'''

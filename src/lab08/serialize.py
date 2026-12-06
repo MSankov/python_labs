@@ -1,4 +1,4 @@
-from python_labs.src.lab08.models import *
+from src.lab08.models import *
 import json
 from pathlib import Path
 # imports
@@ -29,3 +29,16 @@ def students_from_json(path: str | Path):
     for d in data:
         result.append(student_from_dict(d))
     return result
+
+
+
+
+
+###Запись students в json
+
+students = [
+    {"fio": "Иванов Иван", "birthdate": "2007-05-14", "group": "БИВТ-26-6-1", "gpa": 4.3},
+    {"fio": "Петров Петр", "birthdate": "2006-11-20", "group": "БИВТ-26-6-2", "gpa": 4.8}
+]
+
+students_to_json(students, "data/lab08/students_output.json")
