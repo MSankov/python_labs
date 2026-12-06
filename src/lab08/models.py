@@ -45,6 +45,21 @@ def validate_student(rec):
     if extra:
         raise ValueError(f"unexpected keys: {extra}")
 
+
+    try:
+        dt = date.fromisoformat(rec["birthdate"])
+    except ValueError as e:
+        raise ValueError("birthdate format is invalid or date doesn't exist") from e
+        
+    if dt > date.today():
+        raise ValueError("birthdate cannot be in the future")
+
+    
+    if not isinstance(rec["gpa"], (int, float)) or isinstance(rec["gpa"], bool):
+        raise ValueError("gpa must be a number")
+    if not (0 <= rec["gpa"] <= 5):
+        raise ValueError("gpa must be between 0 and 5")
+    
     #все пропущенные ключи
     #missing = {"fio", "birthdate", "group", "gpa"} - set(rec)  
     #if missing:
@@ -83,13 +98,14 @@ def student_from_dict(d):
     validate_student(d)
     return student_to_dict(d)
 
+
 def format_student(rec):
     # TODO: f"{}, {}, {}"
     #return rec["fio"], rec["group"], rec["gpa"]
     return f"{rec['fio']}, {rec['birthdate']}, {rec['group']}, {rec['gpa']}"
 
-'''
 
+'''
 ###Корректные записи
 
 #Создаем запись
@@ -107,9 +123,9 @@ print("Красивый вывод:", format_student(s1))
 d = student_to_dict(s1)
 restored = student_from_dict(d)
 print("Восстановленная запись:", restored)
-print("Совпадает с исходной?", s1 == restored)
+print("Совпадает с исходной?", s1 == restored)'''
 
-
+'''
 ###Запись с неверной датой
 
 try:
@@ -123,5 +139,4 @@ try:
     make_student("Сидоров Сидор", "2006-11-20", "БИВТ-26-6-3", 7.0)
 except ValueError as e:
     print(f"{e}")
-
 '''

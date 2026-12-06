@@ -34,6 +34,7 @@ def students_from_json(path: str | Path):
 
 
 
+'''
 ###Запись students в json
 
 students = [
@@ -42,3 +43,8 @@ students = [
 ]
 
 students_to_json(students, "data/lab08/students_output.json")
+'''
+
+#students_from_json('data/lab08/students_bad.json')
+
+print(students_from_json('data/lab08/students_input.json'))
