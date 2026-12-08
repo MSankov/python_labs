@@ -41,7 +41,7 @@
   
 ```bash
 # 1. Добавление
-python -m src.lab09.cli_students add --fio "Иванов Иван" --birthdate "2007-05-14" --group "БИВТ-26-6-1" --gpa 4.3
+python -m src.lab09.cli_students add --fio "Иванов Иван Иванович" --birthdate "2007-05-14" --group "БИВТ-26-6-1" --gpa 4.3
 
 # 2. Вывод с сортировкой по GPA
 python -m src.lab09.cli_students list --sort gpa
@@ -50,7 +50,7 @@ python -m src.lab09.cli_students list --sort gpa
 python -m src.lab09.cli_students find --q "иВан"
 
 # 4. Обновление
-python -m src.lab09.cli_students update --fio "Иванов Иван" --gpa 4.9
+python -m src.lab09.cli_students update --fio "Иванов Иван Иванович" --gpa 4.9
 
 # 5. Удаление
 python -m src.lab09.cli_students remove --fio "Петров Петр"
