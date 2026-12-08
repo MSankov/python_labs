@@ -33,11 +33,11 @@
   
 **Демонстрация работы (сценарий из 5 команд):**  
   
-! [Скрины работы программы](/images/lab09/studets_functions_p1.png)  
-! [Скрины работы программы](/images/lab09/studets_functions_p2.png)  
-! [Скрины работы программы](/images/lab09/studets_functions_p3.png)  
-! [Скрины работы программы](/images/lab09/update_remove.png)  
-! [Задание со звездой](/images/lab09/star_task.png)  
+![Скрины работы программы](/images/lab09/studets_functions_p1.png)  
+![Скрины работы программы](/images/lab09/studets_functions_p2.png)  
+![Скрины работы программы](/images/lab09/studets_functions_p3.png)  
+![Скрины работы программы](/images/lab09/update_remove.png)  
+![Задание со звездой](/images/lab09/star_task.png)  
   
 ```bash
 # 1. Добавление
