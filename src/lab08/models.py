@@ -83,10 +83,9 @@ def student_to_dict(rec):
     "gpa": rec["gpa"],
     }
 
-    
+
 def student_from_dict(d):
     # TODO: реализовать десериализацию из словаря с валидацией
-
     if not isinstance(d, dict):
         raise ValueError("record must be a dict")
 
@@ -95,8 +94,16 @@ def student_from_dict(d):
     if missing:
         raise ValueError(f"missing keys: {missing}")
 
-    validate_student(d)
-    return student_to_dict(d)
+    new_d = d.copy()
+    
+    try:
+        new_d["gpa"] = float(new_d["gpa"])
+    except (ValueError, TypeError):
+        raise ValueError("gpa must be a number")
+
+    validate_student(new_d)
+    
+    return student_to_dict(new_d)
 
 
 def format_student(rec):
