@@ -16,36 +16,35 @@ def main():
     # 2. Создаем подкоманды
     subparsers = parser.add_subparsers(dest="command", required=True)
     
-    # --- Команда add ---
+    #Команда add
     add_parser = subparsers.add_parser("add", help="Добавить студента")
     add_parser.add_argument("--fio", required=True, help="ФИО студента")
     add_parser.add_argument("--birthdate", required=True, help="Дата рождения (YYYY-MM-DD)")
     add_parser.add_argument("--group", required=True, help="Номер группы")
     add_parser.add_argument("--gpa", required=True, type=float, help="Средний балл")
     
-    # --- Команда list ---
+    #Команда list
     list_parser = subparsers.add_parser("list", help="Показать всех студентов")
     list_parser.add_argument("--sort", choices=["fio", "gpa"], default=None, help="Сортировка")
     
-    # --- Команда find ---
+    #Команда find
     find_parser = subparsers.add_parser("find", help="Поиск по ФИО")
     find_parser.add_argument("--q", required=True, help="Подстрока для поиска")
     
-    # --- Команда remove ---
+    #Команда remove
     rem_parser = subparsers.add_parser("remove", help="Удалить по ФИО")
     rem_parser.add_argument("--fio", required=True, help="ФИО для удаления")
     
-    # --- Команда update ---
+    #Команда update
     upd_parser = subparsers.add_parser("update", help="Обновить данные студента")
     upd_parser.add_argument("--fio", required=True, help="ФИО студента для поиска")
     upd_parser.add_argument("--birthdate", help="Новая дата рождения")
     upd_parser.add_argument("--group", help="Новая группа")
     upd_parser.add_argument("--gpa", type=float, help="Новый средний балл")
     
-    # --- Команда stats (Звездочка) ---
+    #Команда stats (Звездочка)
     subparsers.add_parser("stats", help="Показать статистику")
     
-    # 3. Читаем аргументы, которые ввел пользователь
     args = parser.parse_args()
     
     # Создаем файл и папки, если их нет, перед любой командой
@@ -54,7 +53,6 @@ def main():
     # 4. Обрабатываем команды
     try:
         if args.command == "add":
-            # Используем make_student из 8-й лабы для валидации!
             student = make_student(args.fio, args.birthdate, args.group, args.gpa)
             add_student(args.db, student)
             print(f"Студент {args.fio} успешно добавлен.")
@@ -64,7 +62,7 @@ def main():
             if not students:
                 print("База данных пуста.")
             for s in students:
-                print(format_student(s))  # Красивый вывод из 8-й лабы
+                print(format_student(s)) 
                 
         elif args.command == "find":
             found = find_students(args.db, args.q)
@@ -78,7 +76,6 @@ def main():
             print(f"Удалено записей: {count}")
             
         elif args.command == "update":
-            # Собираем только те поля, которые передали в CLI
             fields = {}
             if args.birthdate: fields["birthdate"] = args.birthdate
             if args.group: fields["group"] = args.group
@@ -92,7 +89,6 @@ def main():
                 sys.exit(1)
                 
         elif args.command == "stats":
-            # Звездочка: выводим красивый JSON
             result = stats(args.db)
             print(json.dumps(result, ensure_ascii=False, indent=2))
             
